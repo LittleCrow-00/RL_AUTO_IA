@@ -1,0 +1,10 @@
+{
+  "id": "__KAGGLE_USERNAME__/smb1-rl-auto",
+  "title": "SMB1 RL Auto",
+  "code_file": "treino_rl.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true
+}

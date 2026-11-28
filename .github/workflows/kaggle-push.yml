@@ -1,0 +1,43 @@
+name: Kaggle Push
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'treino_rl.ipynb'
+      - 'kernel-metadata.json'
+
+jobs:
+  push-kaggle:
+    runs-on: ubuntu-latest
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Kaggle CLI
+        run: pip install kaggle
+
+      - name: Configure Kaggle credentials
+        run: |
+          mkdir -p ~/.kaggle
+          printf '{"username":"%s","key":"%s"}\n' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
+          chmod 600 ~/.kaggle/kaggle.json
+
+      - name: Validate and fill kernel-metadata.json id
+        run: |
+          python3 -c "import json; json.load(open('kernel-metadata.json'))"
+          sed -i "s#__KAGGLE_USERNAME__#$KAGGLE_USERNAME#g" kernel-metadata.json
+          python3 -c "import json; m=json.load(open('kernel-metadata.json')); print('Kernel id:', m.get('id'))"
+
+      - name: Push kernel to Kaggle
+        run: |
+          export KAGGLE_API_TOKEN="$KAGGLE_KEY"
+          kaggle kernels push -p .
