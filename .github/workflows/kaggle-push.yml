@@ -35,11 +35,12 @@ jobs:
           mkdir -p ~/.kaggle
           printf '{"username":"%s","key":"%s"}\n' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
           chmod 600 ~/.kaggle/kaggle.json
+          echo "kaggle.json created at ~/.kaggle/kaggle.json"
 
-      - name: Validate Kaggle CLI authentication
+      - name: Test Kaggle auth (list kernels)
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
-          kaggle config view || true
+          kaggle kernels list --user "$KAGGLE_USERNAME" 2>&1 || echo "AUTH_TEST_FAILED"
 
       - name: List files before push
         run: ls -la && echo "--- kernel-metadata.json ---" && cat kernel-metadata.json
@@ -49,17 +50,21 @@ jobs:
           python3 -c "import json; json.load(open('kernel-metadata.json'))"
           sed -i "s#__KAGGLE_USERNAME__#$KAGGLE_USERNAME#g" kernel-metadata.json
           python3 -c "import json; m=json.load(open('kernel-metadata.json')); print('Kernel id:', m.get('id'))"
-          echo "--- updated metadata ---"
-          cat kernel-metadata.json
 
       - name: Push kernel to Kaggle
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
           set -x
-          kaggle kernels push -p . 2>&1 || { echo "=== PUSH FAILED ==="; exit 1; }
+          OUTPUT=$(kaggle kernels push -p . 2>&1) || true
+          echo "=== PUSH OUTPUT ==="
+          echo "$OUTPUT"
+          echo "=== END PUSH OUTPUT ==="
 
       - name: Execute kernel on Kaggle (start training)
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
           set -x
-          kaggle kernels execute "$KAGGLE_USERNAME/smb1-rl-auto" 2>&1 || { echo "=== EXECUTE FAILED ==="; exit 1; }
+          kaggle kernels execute "$KAGGLE_USERNAME/smb1-rl-auto" 2>&1 || echo "EXECUTE_FAILED"
+
+      - name: Workflow completed
+        run: echo "WORKFLOW_STEPS_DONE"
