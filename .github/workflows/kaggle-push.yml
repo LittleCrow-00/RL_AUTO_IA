@@ -25,63 +25,30 @@ jobs:
       - name: Install Kaggle CLI
         run: pip install kaggle
 
+      - name: Diagnose secrets and metadata
+        run: |
+          echo "KAGGLE_USERNAME set: $([ -n "$KAGGLE_USERNAME" ] && echo YES || echo NO)" || true
+          echo "KAGGLE_KEY set: $([ -n "$KAGGLE_KEY" ] && echo YES || echo NO)" || true
+          cat kernel-metadata.json || true
+
       - name: Configure Kaggle credentials
         run: |
           mkdir -p ~/.kaggle
           printf '{"username":"%s","key":"%s"}\n' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
           chmod 600 ~/.kaggle/kaggle.json
 
-      - name: Push and execute via Python (full diagnostics)
+      - name: Push kernel to Kaggle
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
-          python3 << 'PYEOF'
-import json, os, subprocess, sys
+          kaggle kernels push -p . 2>&1 | while IFS= read -r line; do
+            echo "::error::PUSH: $line"
+          done
+          echo "::warning::PUSH_STEP_COMPLETED"
 
-user = os.environ.get('KAGGLE_USERNAME', '')
-key = os.environ.get('KAGGLE_KEY', '')
-print(f"USERNAME set: {bool(user)}")
-print(f"KEY set: {bool(key)}")
-
-# Fill metadata id
-with open('kernel-metadata.json') as f:
-    m = json.load(f)
-m['id'] = user + '/smb1-rl-auto'
-with open('kernel-metadata.json', 'w') as f:
-    json.dump(m, f, indent=2)
-print(f"Kernel id: {m['id']}")
-
-# Test auth
-r = subprocess.run(['kaggle', 'kernels', 'list', '--user', user], capture_output=True, text=True)
-print(f"AUTH RC: {r.returncode}")
-if r.stdout:
-    for line in r.stdout.splitlines()[:10]:
-        print(f"  OUT: {line}")
-if r.stderr:
-    for line in r.stderr.splitlines()[:10]:
-        print(f"  ERR: {line}")
-        print(f"::error::AUTH: {line}")
-
-# Push
-r = subprocess.run(['kaggle', 'kernels', 'push', '-p', '.'], capture_output=True, text=True)
-print(f"PUSH RC: {r.returncode}")
-if r.stdout:
-    for line in r.stdout.splitlines():
-        print(f"  OUT: {line}")
-        print(f"::error::PUSH_OUT: {line}")
-if r.stderr:
-    for line in r.stderr.splitlines():
-        print(f"  ERR: {line}")
-        print(f"::error::PUSH_ERR: {line}")
-
-if r.returncode == 0:
-    # Execute
-    r2 = subprocess.run(['kaggle', 'kernels', 'execute', m['id']], capture_output=True, text=True)
-    print(f"EXEC RC: {r2.returncode}")
-    if r2.stdout:
-        for line in r2.stdout.splitlines():
-            print(f"  OUT: {line}")
-    if r2.stderr:
-        for line in r2.stderr.splitlines():
-            print(f"  ERR: {line}")
-            print(f"::error::EXEC_ERR: {line}")
-PYEOF
+      - name: Execute kernel on Kaggle (start training)
+        run: |
+          export KAGGLE_API_TOKEN="$KAGGLE_KEY"
+          kaggle kernels execute "${KAGGLE_USERNAME}/smb1-rl-auto" 2>&1 | while IFS= read -r line; do
+            echo "::error::EXEC: $line"
+          done
+          echo "::warning::EXEC_STEP_COMPLETED"
