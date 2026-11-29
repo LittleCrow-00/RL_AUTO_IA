@@ -35,12 +35,11 @@ jobs:
           mkdir -p ~/.kaggle
           printf '{"username":"%s","key":"%s"}\n' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
           chmod 600 ~/.kaggle/kaggle.json
-          echo "kaggle.json created at ~/.kaggle/kaggle.json"
 
-      - name: Test Kaggle auth (list kernels)
+      - name: Test Kaggle auth
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
-          kaggle kernels list --user "$KAGGLE_USERNAME" 2>&1 || echo "AUTH_TEST_FAILED"
+          kaggle kernels list --user "$KAGGLE_USERNAME" 2>&1 | head -20 || echo "AUTH_TEST_FAILED"
 
       - name: List files before push
         run: ls -la && echo "--- kernel-metadata.json ---" && cat kernel-metadata.json
@@ -56,9 +55,14 @@ jobs:
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
           set -x
           OUTPUT=$(kaggle kernels push -p . 2>&1) || true
-          echo "=== PUSH OUTPUT ==="
+          echo "=== PUSH OUTPUT START ==="
           echo "$OUTPUT"
-          echo "=== END PUSH OUTPUT ==="
+          echo "=== PUSH OUTPUT END ==="
+          if echo "$OUTPUT" | grep -qi "error\|fail\|invalid\|unauthorized\|forbidden\|not found"; then
+            echo "$OUTPUT" | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
 
       - name: Execute kernel on Kaggle (start training)
         run: |
