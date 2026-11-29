@@ -41,3 +41,8 @@ jobs:
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
           kaggle kernels push -p .
+
+      - name: Execute kernel on Kaggle (start training)
+        run: |
+          export KAGGLE_API_TOKEN="$KAGGLE_KEY"
+          kaggle kernels execute "$KAGGLE_USERNAME/smb1-rl-auto"
