@@ -29,12 +29,11 @@ jobs:
       - name: Configure Kaggle credentials
         run: |
           mkdir -p ~/.kaggle
-          if [ -n "$KAGGLE_API_TOKEN" ]; then
-            printf '%s' "$KAGGLE_API_TOKEN" > ~/.kaggle/kaggle.json
-          else
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
             printf '{"username":"%s","key":"%s"}\n' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
+            chmod 600 ~/.kaggle/kaggle.json
           fi
-          chmod 600 ~/.kaggle/kaggle.json
+          echo "Credenciais configuradas"
 
       - name: Push kernel to Kaggle
         run: |
