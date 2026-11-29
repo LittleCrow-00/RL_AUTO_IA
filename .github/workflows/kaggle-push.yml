@@ -26,6 +26,20 @@ jobs:
       - name: Install Kaggle CLI
         run: pip install kaggle
 
-      - name: Push and execute via Python (diagnostico completo)
+      - name: Configure Kaggle credentials
         run: |
-          python3 push_kaggle.py
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then
+            printf '%s' "$KAGGLE_API_TOKEN" > ~/.kaggle/kaggle.json
+          else
+            printf '{"username":"%s","key":"%s"}\n' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
+          fi
+          chmod 600 ~/.kaggle/kaggle.json
+
+      - name: Push kernel to Kaggle
+        run: |
+          kaggle kernels push -p .
+
+      - name: Execute kernel on Kaggle (start training)
+        run: |
+          kaggle kernels execute claudeopus/smb1-rl-auto
