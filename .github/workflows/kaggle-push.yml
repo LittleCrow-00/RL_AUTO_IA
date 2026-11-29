@@ -36,39 +36,44 @@ jobs:
           printf '{"username":"%s","key":"%s"}\n' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
           chmod 600 ~/.kaggle/kaggle.json
 
-      - name: Test Kaggle auth
+      - name: Validate and fill kernel-metadata.json id (Python)
         run: |
-          export KAGGLE_API_TOKEN="$KAGGLE_KEY"
-          kaggle kernels list --user "$KAGGLE_USERNAME" 2>&1 | head -20 || echo "AUTH_TEST_FAILED"
+          python3 -c "
+import json, os
+with open('kernel-metadata.json') as f:
+    m = json.load(f)
+m['id'] = os.environ['KAGGLE_USERNAME'] + '/smb1-rl-auto'
+with open('kernel-metadata.json', 'w') as f:
+    json.dump(m, f, indent=2)
+print('Kernel id:', m['id'])
+print('Metadata:', json.dumps(m, indent=2))
+"
 
       - name: List files before push
-        run: ls -la && echo "--- kernel-metadata.json ---" && cat kernel-metadata.json
+        run: ls -la
 
-      - name: Validate and fill kernel-metadata.json id
+      - name: Test Kaggle auth (list kernels)
         run: |
-          python3 -c "import json; json.load(open('kernel-metadata.json'))"
-          sed -i "s#__KAGGLE_USERNAME__#$KAGGLE_USERNAME#g" kernel-metadata.json
-          python3 -c "import json; m=json.load(open('kernel-metadata.json')); print('Kernel id:', m.get('id'))"
+          export KAGGLE_API_TOKEN="$KAGGLE_KEY"
+          kaggle kernels list --user "$KAGGLE_USERNAME" 2>&1 | head -20 || echo "AUTH_LIST_FAILED"
 
       - name: Push kernel to Kaggle
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
           set -x
-          OUTPUT=$(kaggle kernels push -p . 2>&1) || true
-          echo "=== PUSH OUTPUT START ==="
-          echo "$OUTPUT"
-          echo "=== PUSH OUTPUT END ==="
-          if echo "$OUTPUT" | grep -qi "error\|fail\|invalid\|unauthorized\|forbidden\|not found"; then
-            echo "$OUTPUT" | while IFS= read -r line; do
-              echo "::error::$line"
-            done
-          fi
+          kaggle kernels push -p . 2>&1 | while IFS= read -r line; do
+            echo "::error::PUSH: $line"
+          done
+          echo "PUSH_STEP_DONE"
 
       - name: Execute kernel on Kaggle (start training)
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
           set -x
-          kaggle kernels execute "$KAGGLE_USERNAME/smb1-rl-auto" 2>&1 || echo "EXECUTE_FAILED"
+          kaggle kernels execute "$KAGGLE_USERNAME/smb1-rl-auto" 2>&1 | while IFS= read -r line; do
+            echo "::error::EXEC: $line"
+          done
+          echo "EXEC_STEP_DONE"
 
       - name: Workflow completed
         run: echo "WORKFLOW_STEPS_DONE"
