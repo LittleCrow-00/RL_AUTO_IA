@@ -25,6 +25,11 @@ jobs:
       - name: Install Kaggle CLI
         run: pip install kaggle
 
+      - name: Check secrets presence (no values)
+        run: |
+          echo "KAGGLE_USERNAME set: $([ -n "$KAGGLE_USERNAME" ] && echo YES || echo NO)"
+          echo "KAGGLE_KEY set: $([ -n "$KAGGLE_KEY" ] && echo YES || echo NO)"
+
       - name: Configure Kaggle credentials
         run: |
           mkdir -p ~/.kaggle
@@ -37,22 +42,24 @@ jobs:
           kaggle config view || true
 
       - name: List files before push
-        run: ls -la && echo "---" && cat kernel-metadata.json
+        run: ls -la && echo "--- kernel-metadata.json ---" && cat kernel-metadata.json
 
       - name: Validate and fill kernel-metadata.json id
         run: |
           python3 -c "import json; json.load(open('kernel-metadata.json'))"
           sed -i "s#__KAGGLE_USERNAME__#$KAGGLE_USERNAME#g" kernel-metadata.json
           python3 -c "import json; m=json.load(open('kernel-metadata.json')); print('Kernel id:', m.get('id'))"
+          echo "--- updated metadata ---"
+          cat kernel-metadata.json
 
       - name: Push kernel to Kaggle
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
           set -x
-          kaggle kernels push -p .
+          kaggle kernels push -p . 2>&1 || { echo "=== PUSH FAILED ==="; exit 1; }
 
       - name: Execute kernel on Kaggle (start training)
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
           set -x
-          kaggle kernels execute "$KAGGLE_USERNAME/smb1-rl-auto"
+          kaggle kernels execute "$KAGGLE_USERNAME/smb1-rl-auto" 2>&1 || { echo "=== EXECUTE FAILED ==="; exit 1; }
