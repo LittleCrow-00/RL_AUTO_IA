@@ -31,18 +31,26 @@ jobs:
           printf '{"username":"%s","key":"%s"}\n' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
           chmod 600 ~/.kaggle/kaggle.json
 
+      - name: Validate Kaggle CLI authentication
+        run: |
+          export KAGGLE_API_TOKEN="$KAGGLE_KEY"
+          kaggle config view || true
+
       - name: Validate and fill kernel-metadata.json id
         run: |
           python3 -c "import json; json.load(open('kernel-metadata.json'))"
           sed -i "s#__KAGGLE_USERNAME__#$KAGGLE_USERNAME#g" kernel-metadata.json
           python3 -c "import json; m=json.load(open('kernel-metadata.json')); print('Kernel id:', m.get('id'))"
+          cat kernel-metadata.json
 
       - name: Push kernel to Kaggle
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
+          set -e
           kaggle kernels push -p .
 
       - name: Execute kernel on Kaggle (start training)
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
+          set -e
           kaggle kernels execute "$KAGGLE_USERNAME/smb1-rl-auto"
