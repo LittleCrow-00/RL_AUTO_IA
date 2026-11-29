@@ -1,55 +1,64 @@
-# Abyssal Crawler
+# Gerenciador de Finanças Pessoais
 
-Um dungeon crawler de texto (CLI) escrito em Python puro. Desça 10 andares de uma masmorra gerada proceduralmente, lute contra inimigos, colete itens, suba de nível e derrote o Guardião do Abismo.
+Software de linha de comando (CLI) para ajudar pessoas a controlar receitas, despesas, orçamento e metas de economia.
 
-## Como jogar
+## Funcionalidades
+
+- ✅ Adicionar receitas e despesas com categoria e data
+- ✅ Listar e filtrar transações
+- ✅ Saldo atual e saldo por categoria
+- ✅ Relatório mensal (últimos 6 meses)
+- ✅ Metas de economia com acompanhamento de progresso
+- ✅ Categorias personalizáveis
+- ✅ Exportação de transações para CSV
+- ✅ Resumo geral das finanças
+- ✅ Persistência automática em JSON
+- ✅ Sem dependências externas (roda com Python padrão)
+
+## Como usar
 
 ```bash
-# Instale as dependências (opcional, o jogo roda em Python puro)
-pip install -r requirements.txt
+# Clone o repositório
+git clone https://github.com/SEU_USUARIO/SEU_REPO.git
+cd SEU_REPO
 
 # Execute
 python main.py
 ```
 
-## Comandos
+## Comandos principais
 
-| Comando | Descrição |
-|---------|-----------|
-| `mover <norte\|sul\|leste\|oeste>` | Move o personagem |
-| `atacar` | Ataca o inimigo na sala atual |
-| `pegar <item>` | Pega um item do chão |
-| `usar <item>` | Usa poção ou pergaminho |
-| `equipar <item>` | Equipa arma ou armadura |
-| `inventario` | Mostra itens e ouro |
-| `status` | Ficha do personagem |
-| `mapa` | Mapa da área explorada |
-| `salvar` | Salva a partida |
-| `carregar` | Carrega uma partida salva |
-| `ajuda` | Lista todos os comandos |
-| `sair` | Encerra o jogo |
+| Opção | Descrição |
+|-------|-----------|
+| 1 | Adicionar receita |
+| 2 | Adicionar despesa |
+| 3 | Listar transações |
+| 4 | Relatórios (categoria e mensal) |
+| 5 | Gerenciar metas |
+| 6 | Gerenciar categorias |
+| 7 | Exportar para CSV |
+| 8 | Resumo geral |
+| 0 | Sair |
 
-## Recursos
+## Exemplo de uso
 
-- Mapas gerados proceduralmente a cada andar
-- 8 tipos de inimigos com escalonamento por dificuldade
-- 10 tipos de itens (poções, armas, armaduras, feitiços)
-- Sistema de XP, níveis e vida máxima
-- Combate por turnos com dano variável
-- Salas especiais (tesouro, altar, biblioteca, cela)
-- Salvamento automático em JSON
-- Interface completa no terminal com mapa ASCII e cores
+1. Escolha "1" para adicionar uma receita de salário
+2. Escolha "2" para adicionar despesas de alimentação, moradia, transporte
+3. Escolha "4" para ver quanto gastou por categoria
+4. Escolha "5" para criar uma meta de "Viagem de férias" com valor alvo
+5. Escolha "7" para exportar todas as transações para CSV e abrir no Excel
 
-## Estrutura
+## Estrutura do projeto
 
-```
-main.py          - Ponto de entrada
-engine.py        - Loop do jogo, combate, movimento
-world.py         - Geração procedural de mapas
-entities.py      - Jogador, inimigos, itens
-ui.py            - Interface de terminal
-save.py          - Salvar/carregar partidas
-data.py          - Definições de inimigos, itens, salas
-```
+- `main.py` — Ponto de entrada
+- `cli.py` — Interface de linha de comando
+- `finance_manager.py` — Lógica de negócio
+- `models.py` — Modelos de dados (Transação, Categoria, Meta, Usuário)
+- `storage.py` — Persistência em JSON e exportação CSV
+- `data.py` — Categorias padrão
+- `requirements.txt` — Dependências (nenhuma obrigatória)
+- `README.md` — Este arquivo
 
-Licença: MIT
+## Licença
+
+MIT
