@@ -25,30 +25,13 @@ jobs:
       - name: Install Kaggle CLI
         run: pip install kaggle
 
-      - name: Diagnose secrets and metadata
-        run: |
-          echo "KAGGLE_USERNAME set: $([ -n "$KAGGLE_USERNAME" ] && echo YES || echo NO)" || true
-          echo "KAGGLE_KEY set: $([ -n "$KAGGLE_KEY" ] && echo YES || echo NO)" || true
-          cat kernel-metadata.json || true
-
       - name: Configure Kaggle credentials
         run: |
           mkdir -p ~/.kaggle
           printf '{"username":"%s","key":"%s"}\n' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
           chmod 600 ~/.kaggle/kaggle.json
 
-      - name: Push kernel to Kaggle
+      - name: Push and execute via Python
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
-          kaggle kernels push -p . 2>&1 | while IFS= read -r line; do
-            echo "::error::PUSH: $line"
-          done
-          echo "::warning::PUSH_STEP_COMPLETED"
-
-      - name: Execute kernel on Kaggle (start training)
-        run: |
-          export KAGGLE_API_TOKEN="$KAGGLE_KEY"
-          kaggle kernels execute "${KAGGLE_USERNAME}/smb1-rl-auto" 2>&1 | while IFS= read -r line; do
-            echo "::error::EXEC: $line"
-          done
-          echo "::warning::EXEC_STEP_COMPLETED"
+          python3 push_kaggle.py
