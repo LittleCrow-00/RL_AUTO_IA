@@ -29,19 +29,18 @@ with open("kernel-metadata.json", "w") as f:
     json.dump(m, f, indent=2)
 print(f"Kernel id: {m['id']}")
 
-# Configure credentials
+# Configure credentials (só necessario quando nao se usa KAGGLE_API_TOKEN como env)
 os.makedirs(os.path.expanduser("~/.kaggle"), exist_ok=True)
-if token:
-    with open(os.path.expanduser("~/.kaggle/kaggle.json"), "w") as f:
-        f.write(token)
-    os.chmod(os.path.expanduser("~/.kaggle/kaggle.json"), 0o600)
-    print("kaggle.json escrito com API_TOKEN")
-elif key:
+if not token and key:
     creds = {"username": user, "key": key}
     with open(os.path.expanduser("~/.kaggle/kaggle.json"), "w") as f:
         json.dump(creds, f)
     os.chmod(os.path.expanduser("~/.kaggle/kaggle.json"), 0o600)
     print("kaggle.json escrito com USERNAME+KEY")
+elif token:
+    print("Usando KAGGLE_API_TOKEN como variavel de ambiente")
+else:
+    print("::warning::Nenhuma credencial de autenticacao configurada")
 
 # Test auth
 print("Testando autenticacao...")
@@ -86,4 +85,4 @@ if r.returncode == 0 and user:
             print(f"  ERR: {line}")
             print(f"::error::EXEC_ERR: {line}")
 
-sys.exit(0)
+sys.exit(r.returncode)
