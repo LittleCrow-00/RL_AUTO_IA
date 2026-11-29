@@ -31,7 +31,26 @@ jobs:
           printf '{"username":"%s","key":"%s"}\n' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
           chmod 600 ~/.kaggle/kaggle.json
 
-      - name: Push and execute via Python
+      - name: Fill metadata id
+        run: |
+          python3 -c "
+import json, os
+with open('kernel-metadata.json') as f:
+    m = json.load(f)
+m['id'] = os.environ['KAGGLE_USERNAME'] + '/smb1-rl-auto'
+with open('kernel-metadata.json', 'w') as f:
+    json.dump(m, f, indent=2)
+print('ID:', m['id'])
+"
+
+      - name: Push kernel to Kaggle
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
-          python3 push_kaggle.py
+          set -x
+          kaggle kernels push -p .
+
+      - name: Execute kernel on Kaggle
+        run: |
+          export KAGGLE_API_TOKEN="$KAGGLE_KEY"
+          set -x
+          kaggle kernels execute "${KAGGLE_USERNAME}/smb1-rl-auto"
