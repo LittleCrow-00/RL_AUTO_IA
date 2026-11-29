@@ -43,10 +43,25 @@ with open('kernel-metadata.json', 'w') as f:
 print('ID:', m['id'])
 "
 
-      - name: Push kernel to Kaggle
+      - name: Test Kaggle auth
         run: |
           export KAGGLE_API_TOKEN="$KAGGLE_KEY"
-          kaggle kernels push -p .
+          kaggle kernels list --user "$KAGGLE_USERNAME" 2>&1 | head -5 || echo "AUTH_FAILED"
+
+      - name: Push kernel via Python (captura excecoes)
+        run: |
+          export KAGGLE_API_TOKEN="$KAGGLE_KEY"
+          python3 -c "
+import subprocess, sys
+result = subprocess.run(['kaggle', 'kernels', 'push', '-p', '.'], capture_output=True, text=True)
+print('RC:', result.returncode)
+print('STDOUT:')
+print(result.stdout)
+print('STDERR:')
+print(result.stderr)
+if result.returncode != 0:
+    sys.exit(1)
+"
 
       - name: Execute kernel on Kaggle (start training)
         run: |
