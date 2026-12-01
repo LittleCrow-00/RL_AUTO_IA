@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="//uid://ambient_dust"]
+
+[ext_resource type="Shader" path="res://assets/shaders/particle_dust.gdshader" id="1_shader"]
+
+[node name="AmbientDust" type="CPUParticles2D"]
+emitting = true
+one_shot = false
+amount = 30
+lifetime = 8.0
+speed = 5.0
+scale = 0.1
+scale_random = 0.5
+color = Color(0.2, 0.6, 0.5, 0.15)
+color_ramp = Gradient({
+"points": [
+{"offset": 0.0, "color": Color(0.2, 0.7, 0.6, 0.2)},
+{"offset": 0.5, "color": Color(0.3, 0.5, 0.7, 0.1)},
+{"offset": 1.0, "color": Color(0.1, 0.3, 0.4, 0.0)}
+]
+})
+gravity = Vector2(0, 2)
+direction = Vector2(0, 1)
+spread = 6.28
+material = ShaderMaterial {
+shader = ExtResource("1_shader")
+}

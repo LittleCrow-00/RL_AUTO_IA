@@ -15,6 +15,17 @@ extends CanvasLayer
 func _ready() -> void:
 	overlay.gui_input.connect(_on_overlay_gui_input)
 	close_btn.pressed.connect(hide)
+	close_btn.pressed.connect(_play_click)
+	close_btn.mouse_entered.connect(_play_hover)
+	
+	var sliders = [master_vol, music_vol, sfx_vol]
+	for s in sliders:
+		s.drag_ended.connect(_play_click)
+	
+	var checkboxes = [screen_shake_cb, hitstop_cb, crt_cb, vsync_cb]
+	for cb in checkboxes:
+		cb.toggled.connect(_play_click)
+		cb.mouse_entered.connect(_play_hover)
 	
 	master_vol.value_changed.connect(_on_master_vol)
 	music_vol.value_changed.connect(_on_music_vol)
@@ -102,3 +113,13 @@ func show() -> void:
 
 func hide() -> void:
 	visible = false
+
+func _play_click() -> void:
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_ui_click()
+
+func _play_hover() -> void:
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_ui_hover()

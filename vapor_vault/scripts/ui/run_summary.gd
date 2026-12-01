@@ -31,8 +31,14 @@ func _ready() -> void:
 	
 	overlay.gui_input.connect(_on_overlay_click)
 	replay_btn.pressed.connect(_on_replay)
+	replay_btn.pressed.connect(_play_click)
+	replay_btn.mouse_entered.connect(_play_hover)
 	next_btn.pressed.connect(_on_next)
+	next_btn.pressed.connect(_play_click)
+	next_btn.mouse_entered.connect(_play_hover)
 	menu_btn.pressed.connect(_on_menu)
+	menu_btn.pressed.connect(_play_click)
+	menu_btn.mouse_entered.connect(_play_hover)
 
 func show_summary(stage_id: String, time_ms: int, vapor: int, collectibles: int, deaths: int, is_final_stage: bool = false) -> void:
 	_current_stage = stage_id
@@ -111,3 +117,13 @@ func _on_menu() -> void:
 func _on_overlay_click(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == 1:
 		_on_menu()
+
+func _play_click() -> void:
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_ui_click()
+
+func _play_hover() -> void:
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_ui_hover()

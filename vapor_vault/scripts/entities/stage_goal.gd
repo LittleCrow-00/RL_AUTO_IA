@@ -40,6 +40,11 @@ func _on_body_entered(body: Node) -> void:
 	var vapor = _level_manager.get_vapor() if _level_manager else 0
 	var collectibles = _level_manager.get_collectibles() if _level_manager else 0
 	
+	# Play win sound
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_win()
+	
 	reached.emit(stage_id, time_ms, vapor, collectibles)
 	
 	if _level_manager:

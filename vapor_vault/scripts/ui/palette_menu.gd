@@ -24,11 +24,15 @@ func _ready() -> void:
 	
 	overlay.gui_input.connect(_on_overlay_click)
 	close_btn.pressed.connect(hide)
+	close_btn.pressed.connect(_play_click)
+	close_btn.mouse_entered.connect(_play_hover)
 	
 	for i in range(palettes.size()):
 		var btn = grid.get_child(i)
 		if btn:
 			btn.pressed.connect(_on_palette_selected.bind(i))
+			btn.pressed.connect(_play_click)
+			btn.mouse_entered.connect(_play_hover)
 
 func refresh() -> void:
 	_update_locks()
@@ -77,3 +81,13 @@ func show() -> void:
 
 func hide() -> void:
 	visible = false
+
+func _play_click() -> void:
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_ui_click()
+
+func _play_hover() -> void:
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_ui_hover()

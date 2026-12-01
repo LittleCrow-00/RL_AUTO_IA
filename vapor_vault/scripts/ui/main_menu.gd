@@ -22,6 +22,11 @@ func _ready() -> void:
 	save_manager = get_node("/root/SaveManager")
 	game_manager = get_node("/root/GameManager")
 	
+	var buttons = [play_btn, stage_select_btn, mode_select_btn, supporter_btn, settings_btn, quit_btn]
+	for btn in buttons:
+		btn.pressed.connect(_play_click)
+		btn.mouse_entered.connect(_play_hover)
+	
 	play_btn.pressed.connect(_on_play)
 	stage_select_btn.pressed.connect(_on_stage_select)
 	mode_select_btn.pressed.connect(_on_mode_select)
@@ -64,3 +69,13 @@ func _on_settings() -> void:
 
 func _on_quit() -> void:
 	get_tree().quit()
+
+func _play_click() -> void:
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_ui_click()
+
+func _play_hover() -> void:
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_ui_hover()

@@ -82,7 +82,7 @@ func _collect() -> void:
 	
 	var pitch = randf_range(pitch_min, pitch_max)
 	if _audio_manager:
-		_audio_manager.play_sfx_pitch("vapor_pickup", pitch)
+		_audio_manager.play_sfx_at("vapor", global_position, pitch)
 	
 	collected.emit(value, global_position)
 	

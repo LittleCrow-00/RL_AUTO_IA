@@ -51,8 +51,13 @@ func _build_stage_grid() -> void:
 		
 		btn.text = text
 		btn.pressed.connect(_on_stage_selected.bind(stage_id))
+		btn.pressed.connect(_play_click)
+		btn.mouse_entered.connect(_play_hover)
 		grid.add_child(btn)
 		_stage_buttons.append(btn)
+	
+	close_btn.pressed.connect(_play_click)
+	close_btn.mouse_entered.connect(_play_hover)
 
 func _on_stage_selected(stage_id: String) -> void:
 	var level_file = "res://scenes/levels/" + stage_id + ".tscn"
@@ -72,3 +77,13 @@ func show() -> void:
 
 func hide() -> void:
 	visible = false
+
+func _play_click() -> void:
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_ui_click()
+
+func _play_hover() -> void:
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_ui_hover()

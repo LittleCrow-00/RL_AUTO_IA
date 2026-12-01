@@ -61,6 +61,11 @@ func _hit_player(player: Player) -> void:
 		kb.x *= -1
 	player.take_damage(damage, kb)
 	
+	# Play hurt sound at hazard position
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_sfx_at("hurt", global_position)
+	
 	player_hit.emit()
 	
 	if one_shot:

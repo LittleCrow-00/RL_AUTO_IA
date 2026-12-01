@@ -13,8 +13,14 @@ func _ready() -> void:
 	save_manager = get_node("/root/SaveManager")
 	overlay.gui_input.connect(_on_overlay_click)
 	redeem_btn.pressed.connect(_on_redeem)
+	redeem_btn.pressed.connect(_play_click)
+	redeem_btn.mouse_entered.connect(_play_hover)
 	test_btn.pressed.connect(_on_test_unlock)
+	test_btn.pressed.connect(_play_click)
+	test_btn.mouse_entered.connect(_play_hover)
 	close_btn.pressed.connect(hide)
+	close_btn.pressed.connect(_play_click)
+	close_btn.mouse_entered.connect(_play_hover)
 	code_input.text_submitted.connect(_on_redeem)
 
 func _on_redeem() -> void:
@@ -72,3 +78,13 @@ func _refresh_status() -> void:
 		redeem_btn.disabled = false
 		test_btn.disabled = false
 		code_input.text = ""
+
+func _play_click() -> void:
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_ui_click()
+
+func _play_hover() -> void:
+	var audio = get_node_or_null("/root/AudioManager")
+	if audio:
+		audio.play_ui_hover()

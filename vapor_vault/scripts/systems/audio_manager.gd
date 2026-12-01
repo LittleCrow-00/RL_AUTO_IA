@@ -1,42 +1,38 @@
 extends Node
 
-## Audio management with adaptive music layers
+## Audio management with adaptive music layers + procedural SFX
 
 @export_group("Music")
 @export var music_tracks: Array[AudioStream] = []
 @export var tension_layer: AudioStream
 
-@export_group("SFX")
-@export var sfx_jump: AudioStream
-@export var sfx_dash: AudioStream
-@export var sfx_land: AudioStream
-@export var sfx_death: AudioStream
-@export var sfx_vapor_pickup: AudioStream
-@export var sfx_ability_unlock: AudioStream
-@export var sfx_hit: AudioStream
-@export var sfx_wall_kick: AudioStream
-
 var _music_player: AudioStreamPlayer
 var _tension_player: AudioStreamPlayer
-var _sfx_player: AudioStreamPlayer
 var _current_biome: int = 0
 var _tension_active: bool = false
 
 func _ready() -> void:
 	_music_player = AudioStreamPlayer.new()
 	_tension_player = AudioStreamPlayer.new()
-	_sfx_player = AudioStreamPlayer.new()
 	add_child(_music_player)
 	add_child(_tension_player)
-	add_child(_sfx_player)
 	
 	_music_player.bus = "Music"
 	_tension_player.bus = "Music"
-	_sfx_player.bus = "SFX"
 	
 	_music_player.autoplay = false
 	_tension_player.autoplay = false
-	_sfx_player.autoplay = false
+	
+	# Wait for SFXManager to be ready
+	var sfx = SFXManager.instance
+	if sfx:
+		sfx.sfx_ready.connect(_on_sfx_ready)
+	else:
+		await get_tree().create_timer(0.1).timeout
+		sfx = SFXManager.instance
+
+func _on_sfx_ready() -> void:
+	pass
 
 func play_music(biome_index: int) -> void:
 	if biome_index >= music_tracks.size():
@@ -53,40 +49,49 @@ func set_tension(active: bool) -> void:
 	var target_db: float = -6.0 if active else -80.0
 	_tween_volume(_tension_player, target_db, 0.5)
 
-func play_sfx(stream: AudioStream, pitch_var: float = 0.05) -> void:
-	_sfx_player.stream = stream
-	_sfx_player.pitch_scale = 1.0 + randf_range(-pitch_var, pitch_var)
-	_sfx_player.play()
+func play_sfx(name: String, pitch_var: float = 0.05) -> void:
+	var sfx = SFXManager.instance
+	if sfx:
+		sfx.play(name, pitch_var)
+
+func play_sfx_at(name: String, position: Vector2, pitch_var: float = 0.05) -> void:
+	var sfx = SFXManager.instance
+	if sfx:
+		sfx.play_at_position(name, position, pitch_var)
 
 func play_jump() -> void:
-	play_sfx(sfx_jump, 0.1)
+	play_sfx("jump", 0.1)
 
 func play_dash() -> void:
-	play_sfx(sfx_dash)
+	play_sfx("dash")
 
 func play_land() -> void:
-	play_sfx(sfx_land)
+	play_sfx("land")
 
 func play_death() -> void:
-	play_sfx(sfx_death)
+	play_sfx("death")
 	_music_player.volume_db = -40.0
 
 func play_vapor_pickup() -> void:
-	play_sfx(sfx_vapor_pickup, 0.15)
-
-func play_sfx_pitch(stream: AudioStream, pitch_min: float, pitch_max: float) -> void:
-	_sfx_player.stream = stream
-	_sfx_player.pitch_scale = randf_range(pitch_min, pitch_max)
-	_sfx_player.play()
+	play_sfx("vapor", 0.15)
 
 func play_ability_unlock() -> void:
-	play_sfx(sfx_ability_unlock)
+	play_sfx("ability")
 
 func play_hit() -> void:
-	play_sfx(sfx_hit)
+	play_sfx("hurt")
 
 func play_wall_kick() -> void:
-	play_sfx(sfx_wall_kick)
+	play_sfx("jump", 0.05)
+
+func play_ui_click() -> void:
+	play_sfx("ui_click")
+
+func play_ui_hover() -> void:
+	play_sfx("ui_hover")
+
+func play_win() -> void:
+	play_sfx("win")
 
 func _tween_volume(player: AudioStreamPlayer, target_db: float, duration: float) -> void:
 	var tween = create_tween()
