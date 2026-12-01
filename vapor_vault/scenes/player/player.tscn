@@ -1,0 +1,310 @@
+[gd_scene load_steps=5 format=3 uid="//uid://player"]
+
+[ext_resource type="Script" path="res://scripts/entities/player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/player_atlas.png" id="2_atlas"]
+[ext_resource type="Shader" path="res://assets/shaders/player_dissolve.gdshader" id="3_shader"]
+[ext_resource type="PackedScene" path="res://scenes/particles/vapor_burst.tscn" id="4_vapor_burst"]
+[ext_resource type="PackedScene" path="res://scenes/particles/dash_trail.tscn" id="5_dash_trail"]
+
+[sub_resource type="CollisionShape2D" id="CollisionShape2D_1"]
+shape = SubResource("RectangleShape2D_1")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+x = 14.0
+y = 24.0
+
+[sub_resource type="Animation" id="Animation_idle"]
+length = 0.8
+loop = true
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
+"values": ["idle_0", "idle_1", "idle_2", "idle_3", "idle_4", "idle_5", "idle_6", "idle_7"],
+"transitions": [1, 1, 1, 1, 1, 1, 1, 1],
+"update": 1
+}
+}]
+
+[sub_resource type="Animation" id="Animation_run"]
+length = 0.4
+loop = true
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35],
+"values": ["run_0", "run_1", "run_2", "run_3", "run_4", "run_5", "run_6", "run_7"],
+"transitions": [1, 1, 1, 1, 1, 1, 1, 1],
+"update": 1
+}
+}]
+
+[sub_resource type="Animation" id="Animation_jump_start"]
+length = 0.1
+loop = false
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.05],
+"values": ["jump_0", "jump_1"],
+"transitions": [1, 1],
+"update": 1
+}
+}]
+
+[sub_resource type="Animation" id="Animation_jump_peak"]
+length = 0.2
+loop = true
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.1],
+"values": ["jump_peak_0", "jump_peak_1"],
+"transitions": [1, 1],
+"update": 1
+}
+}]
+
+[sub_resource type="Animation" id="Animation_fall"]
+length = 0.2
+loop = true
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.1],
+"values": ["fall_0", "fall_1"],
+"transitions": [1, 1],
+"update": 1
+}
+}]
+
+[sub_resource type="Animation" id="Animation_land"]
+length = 0.15
+loop = false
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.075],
+"values": ["land_0", "land_1"],
+"transitions": [1, 1],
+"update": 1
+}
+}]
+
+[sub_resource type="Animation" id="Animation_dash"]
+length = 0.12
+loop = false
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.04, 0.08],
+"values": ["dash_0", "dash_1", "dash_2"],
+"transitions": [1, 1, 1],
+"update": 1
+}
+}]
+
+[sub_resource type="Animation" id="Animation_wall_slide"]
+length = 0.3
+loop = true
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.15],
+"values": ["wall_slide_0", "wall_slide_1"],
+"transitions": [1, 1],
+"update": 1
+}
+}]
+
+[sub_resource type="Animation" id="Animation_wall_kick"]
+length = 0.1
+loop = false
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.05],
+"values": ["wall_kick_0", "wall_kick_1"],
+"transitions": [1, 1],
+"update": 1
+}
+}]
+
+[sub_resource type="Animation" id="Animation_glide"]
+length = 0.4
+loop = true
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.1, 0.2, 0.3],
+"values": ["glide_0", "glide_1", "glide_2", "glide_3"],
+"transitions": [1, 1, 1, 1],
+"update": 1
+}
+}]
+
+[sub_resource type="Animation" id="Animation_death"]
+length = 0.5
+loop = false
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.1, 0.2, 0.3, 0.4],
+"values": ["death_0", "death_1", "death_2", "death_3", "death_4"],
+"transitions": [1, 1, 1, 1, 1],
+"update": 1
+}
+}]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1")
+animation = "idle"
+offset = Vector2(0, -2)
+z_index = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+position = Vector2(0, 2)
+disabled = false
+
+[node name="SpriteFrames" type="SpriteFrames" id="SpriteFrames_1"]
+anims = {
+"idle": SubResource("Animation_idle"),
+"run": SubResource("Animation_run"),
+"jump_start": SubResource("Animation_jump_start"),
+"jump_peak": SubResource("Animation_jump_peak"),
+"fall": SubResource("Animation_fall"),
+"land": SubResource("Animation_land"),
+"dash": SubResource("Animation_dash"),
+"wall_slide": SubResource("Animation_wall_slide"),
+"wall_kick": SubResource("Animation_wall_kick"),
+"glide": SubResource("Animation_glide"),
+"death": SubResource("Animation_death")
+}
+
+[node name="DeathVaporBurst" type="GpuParticles2D" parent="."]
+emitting = false
+one_shot = true
+amount = 30
+lifetime = 0.8
+explosiveness = 1.0
+speed = 120.0
+scale = 0.5
+color = Color(0.2, 0.8, 0.6, 1.0)
+color_ramp = Gradient({
+"points": [
+{"offset": 0.0, "color": Color(0.2, 0.9, 0.7, 1.0)},
+{"offset": 0.5, "color": Color(0.4, 0.6, 0.9, 0.8)},
+{"offset": 1.0, "color": Color(0.1, 0.3, 0.5, 0.0)}
+]
+})
+
+[node name="DashTrail" type="CPUParticles2D" parent="."]
+emitting = false
+one_shot = false
+amount = 15
+lifetime = 0.3
+speed = 10.0
+scale = 0.4
+color = Color(0.3, 0.9, 0.8, 0.8)
+gravity = Vector2(0, 0)
+
+[node name="LandParticles" type="CPUParticles2D" parent="."]
+emitting = false
+one_shot = true
+amount = 8
+lifetime = 0.25
+speed = 60.0
+scale = 0.3
+color = Color(0.2, 0.7, 0.5, 1.0)
+gravity = Vector2(0, 200)
+
+[node name="WallSlideParticles" type="CPUParticles2D" parent="."]
+emitting = false
+one_shot = false
+amount = 6
+lifetime = 0.2
+speed = 30.0
+scale = 0.25
+color = Color(0.4, 0.8, 0.9, 0.6)
+gravity = Vector2(0, 50)
+
+[node name="RayCastFloor" type="RayCast2D" parent="."]
+target_position = Vector2(0, 20)
+collision_mask = 1
+enabled = true
+
+[node name="RayCastWallL" type="RayCast2D" parent="."]
+target_position = Vector2(-18, 0)
+collision_mask = 1
+enabled = true
+
+[node name="RayCastWallR" type="RayCast2D" parent="."]
+target_position = Vector2(18, 0)
+collision_mask = 1
+enabled = true
+
+[node name="RayCastCeiling" type="RayCast2D" parent="."]
+target_position = Vector2(0, -20)
+collision_mask = 1
+enabled = true
+
+[node name="Hurtbox" type="Area2D" parent="."]
+monitoring = true
+monitorable = true
+collision_layer = 0
+collision_mask = 2
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_2")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+x = 18.0
+y = 28.0

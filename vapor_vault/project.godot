@@ -1,0 +1,24 @@
+; Engine configuration for Vapor Vault
+config_version=4
+rendering/renderer/rendering_method="gl_compatibility"
+rendering/2d/default_canvas_item_texture_filter="nearest"
+rendering/2d/default_canvas_item_texture_repeat="enabled"
+rendering/environment/defaults/default_clear_color=Color(0.05, 0.05, 0.08, 1)
+application/run/main_scene="res://scenes/levels/main_level.tscn"
+application/boot_splash/image=""
+application/config/name="Vapor Vault"
+application/config/icon="res://assets/sprites/ui/icon.png"
+display/window/size/viewport_width=640
+display/window/size/viewport_height=360
+display/window/size/resizable=true
+display/window/vsync_mode=1
+display/window/per_monitor_vsync=true
+input/manage_mouse_focus=true
+input/mouse_default_cursor_shape=0
+input/use_touchscreen_as_mouse=true
+physics/2d/default_gravity=980
+physics/common/physics_ticks_per_second=60
+autoload/save_system="res://scripts/systems/save_system.gd"
+autoload/game_manager="res://scripts/systems/game_manager.gd"
+autoload/audio_manager="res://scripts/systems/audio_manager.gd"
+autoload/input_manager="res://scripts/systems/input_manager.gd"

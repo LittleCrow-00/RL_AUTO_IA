@@ -1,0 +1,111 @@
+[gd_scene load_steps=4 format=3 uid="//uid://main_menu"]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixel_font.tres" id="2_font"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="3_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/palette_menu.tscn" id="4_palette"]
+
+[node name="MainMenu" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_menu")
+
+[node name="MainMenu/Background" type="ColorRect" parent="."]
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+color = Color(0.03, 0.03, 0.05, 1.0)
+
+[node name="MainMenu/Title" type="Label" parent="."]
+anchors_preset = 10
+offset_left = 0.0
+offset_top = 60.0
+offset_right = 640.0
+offset_bottom = 140.0
+text = "VAPOR VAULT"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(0.2, 0.9, 0.7, 1.0)
+theme_override_colors/font_outline_color = Color(0.0, 0.1, 0.1, 1.0)
+theme_override_constants/outline_size = 4
+
+[node name="MainMenu/Subtitle" type="Label" parent="."]
+anchors_preset = 10
+offset_left = 0.0
+offset_top = 130.0
+offset_right = 640.0
+offset_bottom = 160.0
+text = "Die. Drink. Descend."
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.6, 0.8, 0.7, 1.0)
+theme_override_colors/font_outline_color = Color(0.0, 0.0, 0.0, 1.0)
+theme_override_constants/outline_size = 2
+
+[node name="MainMenu/MenuContainer" type="VBoxContainer" parent="."]
+anchors_preset = 15
+offset_left = 170.0
+offset_top = 180.0
+offset_right = 470.0
+offset_bottom = 340.0
+alignment = 1
+
+[node name="MainMenu/MenuContainer/StartBtn" type="Button" parent="MainMenu/MenuContainer"]
+text = "New Run"
+custom_minimum_size = Vector2(200, 56)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+
+[node name="MainMenu/MenuContainer/SpeedrunBtn" type="Button" parent="MainMenu/MenuContainer"]
+text = "Speedrun Mode"
+custom_minimum_size = Vector2(200, 56)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+
+[node name="MainMenu/MenuContainer/GauntletBtn" type="Button" parent="MainMenu/MenuContainer"]
+text = "Glitch Gauntlet"
+custom_minimum_size = Vector2(200, 56)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+
+[node name="MainMenu/MenuContainer/PaletteBtn" type="Button" parent="MainMenu/MenuContainer"]
+text = "Palettes"
+custom_minimum_size = Vector2(200, 56)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+
+[node name="MainMenu/MenuContainer/SettingsBtn" type="Button" parent="MainMenu/MenuContainer"]
+text = "Settings"
+custom_minimum_size = Vector2(200, 56)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+
+[node name="MainMenu/MenuContainer/QuitBtn" type="Button" parent="MainMenu/MenuContainer"]
+text = "Quit"
+custom_minimum_size = Vector2(200, 56)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+
+[node name="MainMenu/VersionLabel" type="Label" parent="."]
+anchors_preset = 6
+offset_left = 16.0
+offset_top = 340.0
+offset_right = 200.0
+offset_bottom = 360.0
+text = "Vapor Vault v1.0.0"
+horizontal_alignment = 0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1.0)
+
+[node name="MainMenu/SettingsMenu" type="Node2D" parent="."]
+instance = ExtResource("3_settings")
+visible = false
+
+[node name="MainMenu/PaletteMenu" type="Node2D" parent="."]
+instance = ExtResource("4_palette")
+visible = false

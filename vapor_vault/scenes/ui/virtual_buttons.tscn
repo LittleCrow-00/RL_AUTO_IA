@@ -1,0 +1,60 @@
+[gd_scene load_steps=3 format=3 uid="//uid://virtual_buttons"]
+
+[ext_resource type="Script" path="res://scripts/ui/virtual_buttons.gd" id="1_virtual"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_base.png" id="2_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_pressed.png" id="3_pressed"]
+
+[node name="VirtualButtons" type="CanvasLayer"]
+layer = 8
+script = ExtResource("1_virtual")
+visible = false
+
+[node name="VirtualButtons/LeftBtn" type="TextureButton" parent="."]
+anchors_preset = 1
+offset_left = 24.0
+offset_top = 260.0
+offset_right = 104.0
+offset_bottom = 340.0
+texture_normal = ExtResource("2_base")
+texture_pressed = ExtResource("3_pressed")
+stretch_mode = 2
+
+[node name="VirtualButtons/RightBtn" type="TextureButton" parent="."]
+anchors_preset = 1
+offset_left = 112.0
+offset_top = 260.0
+offset_right = 192.0
+offset_bottom = 340.0
+texture_normal = ExtResource("2_base")
+texture_pressed = ExtResource("3_pressed")
+stretch_mode = 2
+
+[node name="VirtualButtons/JumpBtn" type="TextureButton" parent="."]
+anchors_preset = 2
+offset_left = 520.0
+offset_top = 260.0
+offset_right = 600.0
+offset_bottom = 340.0
+texture_normal = ExtResource("2_base")
+texture_pressed = ExtResource("3_pressed")
+stretch_mode = 2
+
+[node name="VirtualButtons/DashBtn" type="TextureButton" parent="."]
+anchors_preset = 2
+offset_left = 432.0
+offset_top = 260.0
+offset_right = 512.0
+offset_bottom = 340.0
+texture_normal = ExtResource("2_base")
+texture_pressed = ExtResource("3_pressed")
+stretch_mode = 2
+
+[node name="VirtualButtons/PauseBtn" type="TextureButton" parent="."]
+anchors_preset = 6
+offset_left = 584.0
+offset_top = 16.0
+offset_right = 624.0
+offset_bottom = 56.0
+texture_normal = ExtResource("2_base")
+texture_pressed = ExtResource("3_pressed")
+stretch_mode = 2

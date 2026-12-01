@@ -1,0 +1,166 @@
+[gd_scene load_steps=4 format=3 uid="//uid://main_level"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/core/level.gd" id="2_level"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4_pause"]
+
+[node name="MainLevel" type="Node2D"]
+script = ExtResource("2_level")
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Background/ParallaxBG" type="ParallaxBackground" parent="Background"]
+
+[node name="Background/ParallaxBG/LayerFar" type="ParallaxLayer" parent="Background/ParallaxBG"]
+motion_scale = Vector2(0.1, 0.1)
+motion_offset = Vector2(0, 0)
+
+[node name="Background/ParallaxBG/LayerMid" type="ParallaxLayer" parent="Background/ParallaxBG"]
+motion_scale = Vector2(0.4, 0.4)
+
+[node name="Background/ParallaxBG/LayerNear" type="ParallaxLayer" parent="Background/ParallaxBG"]
+motion_scale = Vector2(0.8, 0.8)
+
+[node name="LevelGeometry" type="Node2D" parent="."]
+
+[node name="LevelGeometry/TileMapFloor" type="TileMap" parent="LevelGeometry"]
+tile_set = TileSet {
+format = 2
+tiles = {
+0: {
+atlas_coords = Vector2i(0, 0)
+modulate = Color(1, 1, 1, 1)
+z_index = 0
+}
+}
+}
+layers = {
+0: {
+name = "floor"
+enabled = true
+z_index = 0
+format = 0
+data = PackedInt32Array()
+}
+}
+
+[node name="LevelGeometry/TileMapWalls" type="TileMap" parent="LevelGeometry"]
+tile_set = TileSet {
+format = 2
+tiles = {
+0: {
+atlas_coords = Vector2i(1, 0)
+modulate = Color(1, 1, 1, 1)
+z_index = 1
+}
+}
+}
+layers = {
+0: {
+name = "walls"
+enabled = true
+z_index = 1
+format = 0
+data = PackedInt32Array()
+}
+}
+
+[node name="LevelGeometry/TileMapHazards" type="TileMap" parent="LevelGeometry"]
+tile_set = TileSet {
+format = 2
+tiles = {
+0: {
+atlas_coords = Vector2i(2, 0)
+modulate = Color(1, 1, 1, 1)
+z_index = 2
+}
+}
+}
+layers = {
+0: {
+name = "hazards"
+enabled = true
+z_index = 2
+format = 0
+data = PackedInt32Array()
+}
+}
+
+[node name="Entities" type="Node2D" parent="."]
+
+[node name="Entities/Player" type="Node2D" parent="Entities"]
+instance = ExtResource("1_player")
+position = Vector2(160, 180)
+
+[node name="Entities/Enemies" type="Node2D" parent="Entities"]
+
+[node name="Entities/Pickups" type="Node2D" parent="Entities"]
+
+[node name="Entities/Checkpoints" type="Node2D" parent="Entities"]
+
+[node name="Entities/AbilityTerminals" type="Node2D" parent="Entities"]
+
+[node name="Entities/Transitions" type="Node2D" parent="Entities"]
+
+[node name="FX" type="Node2D" parent="."]
+z_index = 100
+
+[node name="FX/GlobalParticles" type="CPUParticles2D" parent="FX"]
+emitting = true
+amount = 50
+lifetime = 5.0
+speed = 10.0
+scale = 0.15
+color = Color(0.15, 0.5, 0.4, 0.3)
+gravity = Vector2(0, 5)
+direction = Vector2(0, 1)
+spread = 6.28
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="UI/HUD" type="Node2D" parent="UI"]
+instance = ExtResource("3_hud")
+
+[node name="UI/PauseMenu" type="Node2D" parent="UI"]
+instance = ExtResource("4_pause")
+visible = false
+
+[node name="Shaders" type="Node2D" parent="."]
+
+[node name="Shaders/CRTEffect" type="ColorRect" parent="Shaders"]
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+color = Color(0, 0, 0, 0)
+material = ShaderMaterial {
+shader = Shader {
+code = """
+shader_type canvas_item;
+uniform float scanline_intensity : hint_range(0.0, 1.0) = 0.15;
+uniform float vignette_strength : hint_range(0.0, 1.0) = 0.4;
+uniform float time;
+void fragment() {
+vec2 uv = FRAGCOORD.xy / VIEWPORT_SIZE.xy;
+float scan = sin(uv.y * 360.0 + time * 60.0) * scanline_intensity;
+float vig = 1.0 - length(uv - 0.5) * vignette_strength;
+COLOR = texture(TEXTURE, uv) * vec4(vec3(vig), 1.0) - vec4(vec3(scan), 0.0);
+}
+"""
+}
+}
+
+[node name="Camera" type="Camera2D" parent="."]
+enabled = true
+position_smoothing_enabled = true
+position_smoothing_speed = 15.0
+zoom = Vector2(2.5, 2.5)
+limit_left = 0
+limit_top = 0
+limit_right = 6400
+limit_bottom = 3600
+drag_margin_h = Vector2i(120, 120)
+drag_margin_v = Vector2i(80, 80)
