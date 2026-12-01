@@ -35,6 +35,9 @@ func _connect_signals() -> void:
 	var gm = get_node("/root/GameManager")
 	gm.game_started.connect(_on_game_started)
 	gm.player_died.connect(_on_player_death)
+	
+	var lm = get_node("/root/LevelManager")
+	lm.level_complete.connect(_on_level_complete)
 
 func _on_game_started() -> void:
 	if _active_checkpoint and _player:
@@ -65,3 +68,8 @@ func set_biome(index: int) -> void:
 
 func get_spawn_position() -> Vector2:
 	return _active_checkpoint.global_position if _active_checkpoint else Vector2(160, 180)
+
+func _on_level_complete(stage_id: String, time_ms: int, vapor: int, collectibles: int, deaths: int, is_final: bool) -> void:
+	var summary = get_node("UI/RunSummary")
+	if summary:
+		summary.call("show_summary", stage_id, time_ms, vapor, collectibles, deaths, is_final)

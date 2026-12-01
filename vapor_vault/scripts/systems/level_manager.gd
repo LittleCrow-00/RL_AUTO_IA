@@ -6,7 +6,7 @@ signal run_ended(time_ms: int, vapor: int, deaths: int)
 signal collectible_added(total: int)
 signal death_occurred(count: int)
 signal checkpoint_reached(position: Vector2)
-signal level_complete
+signal level_complete(stage_id: String, time_ms: int, vapor: int, collectibles: int, deaths: int, is_final: bool)
 
 var run_timer_ms: int = 0
 var _timer_active: bool = false
@@ -31,6 +31,17 @@ func _ready() -> void:
 		gm.game_started.connect(_on_game_started)
 		gm.player_died.connect(_on_player_died)
 		gm.game_ended.connect(_on_game_ended)
+	
+	_connect_stage_goals()
+
+func _connect_stage_goals() -> void:
+	await get_tree().create_timer(0.1).timeout
+	var level = get_tree().root.find_child("MainLevel")
+	if level:
+		var goals = level.find_children("*", "StageGoal")
+		for goal in goals:
+			if goal.has_signal("reached"):
+				goal.reached.connect(_on_stage_reached)
 
 func _process(delta: float) -> void:
 	if _timer_active:
@@ -151,3 +162,8 @@ func quit_to_menu() -> void:
 
 func set_instant_restart(enabled: bool) -> void:
 	_instant_restart = enabled
+
+func _on_stage_reached(stage_id: String, time_ms: int, vapor: int, collectibles: int) -> void:
+	var is_final = stage_id == "core_boss"
+	_timer_active = false
+	level_complete.emit(stage_id, time_ms, vapor, collectibles, deaths_this_run, is_final)

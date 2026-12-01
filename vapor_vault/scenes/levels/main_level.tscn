@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="//uid://main_level"]
+[gd_scene load_steps=7 format=3 uid="//uid://main_level"]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://scripts/core/level.gd" id="2_level"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4_pause"]
 [ext_resource type="Script" path="res://scripts/core/camera_2d.gd" id="5_camera"]
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="6_touch"]
+[ext_resource type="PackedScene" path="res://scenes/ui/run_summary.tscn" id="7_summary"]
 
 [node name="MainLevel" type="Node2D"]
 script = ExtResource("2_level")
@@ -127,6 +128,13 @@ instance = ExtResource("3_hud")
 
 [node name="UI/PauseMenu" type="Node2D" parent="UI"]
 instance = ExtResource("4_pause")
+visible = false
+
+[node name="UI/TouchControls" type="Node2D" parent="UI"]
+instance = ExtResource("6_touch")
+
+[node name="UI/RunSummary" type="Node2D" parent="UI"]
+instance = ExtResource("7_summary")
 visible = false
 
 [node name="Shaders" type="Node2D" parent="."]

@@ -1,0 +1,71 @@
+[gd_scene load_steps=4 format=3 uid="//uid://supporter_dialog"]
+
+[ext_resource type="Script" path="res://scripts/ui/supporter_dialog.gd" id="1_supporter"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixel_font.tres" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_base.png" id="3_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_pressed.png" id="4_pressed"]
+
+[node name="SupporterDialog" type="CanvasLayer"]
+layer = 15
+script = ExtResource("1_supporter")
+visible = false
+
+[node name="SupporterDialog/Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0.0, 0.0, 0.05, 0.95)
+
+[node name="SupporterDialog/Panel" type="VBoxContainer" parent="."]
+anchors_preset = 15
+offset_left = 120.0
+offset_top = 60.0
+offset_right = 520.0
+offset_bottom = 300.0
+alignment = 1
+
+[node name="SupporterDialog/Panel/Title" type="Label" parent="SupporterDialog/Panel"]
+text = "SUPPORTER PERKS"
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1.0, 0.8, 0.2, 1.0)
+
+[node name="SupporterDialog/Panel/StatusLabel" type="Label" parent="SupporterDialog/Panel"]
+text = "Status: Not Unlocked"
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1.0)
+
+[node name="SupporterDialog/Panel/PerksList" type="Label" parent="SupporterDialog/Panel"]
+text = "• 5 Extra Palettes (Amber, Cyan, Magenta, Mono, True Color)\n• Glitch Gauntlet (15 Challenge Screens)\n• Speedrun Mode with Ghost Replay\n• Dev Commentary Nodes\n• Wallpaper Pack"
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1.0)
+
+[node name="SupporterDialog/Panel/CodeContainer" type="HBoxContainer" parent="SupporterDialog/Panel"]
+alignment = 1
+
+[node name="SupporterDialog/Panel/CodeContainer/CodeInput" type="LineEdit" parent="SupporterDialog/Panel/CodeContainer"]
+placeholder_text = "Enter Code"
+custom_minimum_size = Vector2(200, 40)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+
+[node name="SupporterDialog/Panel/CodeContainer/RedeemBtn" type="Button" parent="SupporterDialog/Panel/CodeContainer"]
+text = "Redeem"
+custom_minimum_size = Vector2(100, 40)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+
+[node name="SupporterDialog/Panel/TestUnlockBtn" type="Button" parent="SupporterDialog/Panel"]
+text = "Test Unlock (Dev)"
+custom_minimum_size = Vector2(200, 44)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+
+[node name="SupporterDialog/Panel/CloseBtn" type="Button" parent="SupporterDialog/Panel"]
+text = "Close"
+custom_minimum_size = Vector2(200, 48)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20

@@ -1,0 +1,135 @@
+[gd_scene load_steps=4 format=3 uid="//uid://run_summary"]
+
+[ext_resource type="Script" path="res://scripts/ui/run_summary.gd" id="1_summary"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixel_font.tres" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_base.png" id="3_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_pressed.png" id="4_pressed"]
+
+[node name="RunSummary" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_summary")
+visible = false
+
+[node name="RunSummary/Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0.0, 0.0, 0.05, 0.92)
+
+[node name="RunSummary/Panel" type="VBoxContainer" parent="."]
+anchors_preset = 15
+offset_left = 120.0
+offset_top = 50.0
+offset_right = 520.0
+offset_bottom = 310.0
+alignment = 1
+
+[node name="RunSummary/Panel/Title" type="Label" parent="RunSummary/Panel"]
+text = "STAGE COMPLETE"
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.2, 0.9, 0.7, 1.0)
+
+[node name="RunSummary/Panel/StageName" type="Label" parent="RunSummary/Panel"]
+text = "Vault Entry"
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1.0)
+
+[node name="RunSummary/Panel/StatsContainer" type="VBoxContainer" parent="RunSummary/Panel"]
+
+[node name="RunSummary/Panel/StatsContainer/TimeRow" type="HBoxContainer" parent="RunSummary/Panel/StatsContainer"]
+alignment = 1
+
+[node name="RunSummary/Panel/StatsContainer/TimeRow/TimeLabel" type="Label" parent="RunSummary/Panel/StatsContainer/TimeRow"]
+text = "Time:"
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1.0)
+
+[node name="RunSummary/Panel/StatsContainer/TimeRow/TimeValue" type="Label" parent="RunSummary/Panel/StatsContainer/TimeRow"]
+text = "00:00.000"
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.2, 1.0, 0.6, 1.0)
+
+[node name="RunSummary/Panel/StatsContainer/BestRow" type="HBoxContainer" parent="RunSummary/Panel/StatsContainer"]
+alignment = 1
+
+[node name="RunSummary/Panel/StatsContainer/BestRow/BestLabel" type="Label" parent="RunSummary/Panel/StatsContainer/BestRow"]
+text = "Best:"
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1.0)
+
+[node name="RunSummary/Panel/StatsContainer/BestRow/BestValue" type="Label" parent="RunSummary/Panel/StatsContainer/BestRow"]
+text = "--:--.---"
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.9, 0.8, 1.0)
+
+[node name="RunSummary/Panel/StatsContainer/VaporRow" type="HBoxContainer" parent="RunSummary/Panel/StatsContainer"]
+alignment = 1
+
+[node name="RunSummary/Panel/StatsContainer/VaporRow/VaporLabel" type="Label" parent="RunSummary/Panel/StatsContainer/VaporRow"]
+text = "Vapor:"
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1.0)
+
+[node name="RunSummary/Panel/StatsContainer/VaporRow/VaporValue" type="Label" parent="RunSummary/Panel/StatsContainer/VaporRow"]
+text = "0"
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.2, 1.0, 0.6, 1.0)
+
+[node name="RunSummary/Panel/StatsContainer/CollectiblesRow" type="HBoxContainer" parent="RunSummary/Panel/StatsContainer"]
+alignment = 1
+
+[node name="RunSummary/Panel/StatsContainer/CollectiblesRow/CollectiblesLabel" type="Label" parent="RunSummary/Panel/StatsContainer/CollectiblesRow"]
+text = "Collectibles:"
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1.0)
+
+[node name="RunSummary/Panel/StatsContainer/CollectiblesRow/CollectiblesValue" type="Label" parent="RunSummary/Panel/StatsContainer/CollectiblesRow"]
+text = "0"
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.2, 1.0, 0.6, 1.0)
+
+[node name="RunSummary/Panel/StatsContainer/DeathsRow" type="HBoxContainer" parent="RunSummary/Panel/StatsContainer"]
+alignment = 1
+
+[node name="RunSummary/Panel/StatsContainer/DeathsRow/DeathsLabel" type="Label" parent="RunSummary/Panel/StatsContainer/DeathsRow"]
+text = "Deaths:"
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1.0)
+
+[node name="RunSummary/Panel/StatsContainer/DeathsRow/DeathsValue" type="Label" parent="RunSummary/Panel/StatsContainer/DeathsRow"]
+text = "0"
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1.0, 0.4, 0.4, 1.0)
+
+[node name="RunSummary/Panel/Buttons" type="HBoxContainer" parent="RunSummary/Panel"]
+alignment = 1
+
+[node name="RunSummary/Panel/Buttons/ReplayBtn" type="Button" parent="RunSummary/Panel/Buttons"]
+text = "Replay"
+custom_minimum_size = Vector2(140, 48)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+
+[node name="RunSummary/Panel/Buttons/NextBtn" type="Button" parent="RunSummary/Panel/Buttons"]
+text = "Next Stage"
+custom_minimum_size = Vector2(140, 48)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+
+[node name="RunSummary/Panel/Buttons/MenuBtn" type="Button" parent="RunSummary/Panel/Buttons"]
+text = "Menu"
+custom_minimum_size = Vector2(140, 48)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20

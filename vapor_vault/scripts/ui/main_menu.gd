@@ -1,55 +1,66 @@
 extends CanvasLayer
 
-## Main menu - new run, speedrun, gauntlet, palettes, settings
+@onready var play_btn: Button = $MenuContainer/PlayBtn
+@onready var stage_select_btn: Button = $MenuContainer/StageSelectBtn
+@onready var mode_select_btn: Button = $MenuContainer/ModeSelectBtn
+@onready var supporter_btn: Button = $MenuContainer/SupporterBtn
+@onready var settings_btn: Button = $MenuContainer/SettingsBtn
+@onready var quit_btn: Button = $MenuContainer/QuitBtn
 
-@onready var start_btn: Button = get_node("MenuContainer/StartBtn")
-@onready var speedrun_btn: Button = get_node("MenuContainer/SpeedrunBtn")
-@onready var gauntlet_btn: Button = get_node("MenuContainer/GauntletBtn")
-@onready var palette_btn: Button = get_node("MenuContainer/PaletteBtn")
-@onready var settings_btn: Button = get_node("MenuContainer/SettingsBtn")
-@onready var quit_btn: Button = get_node("MenuContainer/QuitBtn")
-@onready var settings_menu: Node2D = get_node("SettingsMenu")
-@onready var palette_menu: Node2D = get_node("PaletteMenu")
+@onready var best_time_label: Label = $StatsPanel/VBoxContainer/BestTimeLabel
+@onready var total_vapor_label: Label = $StatsPanel/VBoxContainer/TotalVaporLabel
+@onready var runs_label: Label = $StatsPanel/VBoxContainer/RunsLabel
 
+@onready var stage_select: Node2D = $StageSelect
+@onready var supporter_dialog: Node2D = $SupporterDialog
+@onready var settings_menu: Node2D = $SettingsMenu
+
+var save_manager: SaveManager
 var game_manager: GameManager
-var save_system: SaveSystem
 
 func _ready() -> void:
+	save_manager = get_node("/root/SaveManager")
 	game_manager = get_node("/root/GameManager")
-	save_system = get_node("/root/SaveSystem")
 	
-	start_btn.pressed.connect(_on_start)
-	speedrun_btn.pressed.connect(_on_speedrun)
-	gauntlet_btn.pressed.connect(_on_gauntlet)
-	palette_btn.pressed.connect(_on_palette)
+	play_btn.pressed.connect(_on_play)
+	stage_select_btn.pressed.connect(_on_stage_select)
+	mode_select_btn.pressed.connect(_on_mode_select)
+	supporter_btn.pressed.connect(_on_supporter)
 	settings_btn.pressed.connect(_on_settings)
 	quit_btn.pressed.connect(_on_quit)
 	
-	_update_gauntlet_visibility()
+	save_manager.save_updated.connect(_refresh_stats)
+	_refresh_stats()
 
-func _update_gauntlet_visibility() -> void:
-	gauntlet_btn.visible = save_system.data["supporter_owned"]
+func _refresh_stats() -> void:
+	var best = save_manager.get_best_time("vault_entry")
+	if best > 0:
+		best_time_label.text = "Best: %02d:%02d.%03d" % [best/60000, (best%60000)/1000, best%1000]
+	else:
+		best_time_label.text = "Best: --:--.---"
+	
+	total_vapor_label.text = "Total Vapor: %d" % save_manager.get_total_vapor()
+	runs_label.text = "Runs: %d" % save_manager.get_stats()["runs_completed"]
 
-func _on_start() -> void:
+func _on_play() -> void:
 	game_manager.start_new_run()
-	get_tree().change_scene_to_file("res://scenes/levels/main_level.tscn")
+	get_tree().change_scene_to_file("res://scenes/levels/vault_entry.tscn")
 
-func _on_speedrun() -> void:
-	game_manager.start_new_run()
-	get_tree().change_scene_to_file("res://scenes/levels/main_level.tscn")
+func _on_stage_select() -> void:
+	stage_select.call("show")
 
-func _on_gauntlet() -> void:
-	if not save_system.data["supporter_owned"]:
+func _on_mode_select() -> void:
+	var modes = save_manager.get_unlocked_modes()
+	if modes.size() <= 1:
 		return
-	game_manager.start_gauntlet("gauntlet_1")
-	get_tree().change_scene_to_file("res://scenes/levels/gauntlet_1.tscn")
+	# TODO: Open mode select dialog
+	_on_play()
 
-func _on_palette() -> void:
-	palette_menu.visible = true
-	palette_menu.call("refresh")
+func _on_supporter() -> void:
+	supporter_dialog.call("show")
 
 func _on_settings() -> void:
-	settings_menu.visible = true
+	settings_menu.call("show")
 
 func _on_quit() -> void:
 	get_tree().quit()
