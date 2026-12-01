@@ -1,0 +1,77 @@
+[gd_scene load_steps=4 format=3 uid="//uid://hazard"]
+
+[ext_resource type="Script" path="res://scripts/entities/hazard.gd" id="1_hazard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spike_atlas.png" id="2_atlas"]
+[ext_resource type="PackedScene" path="res://scenes/particles/hit_spark.tscn" id="3_particles"]
+
+[node name="Hazard" type="Area2D"]
+script = ExtResource("1_hazard")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1")
+animation = "idle"
+offset = Vector2(0, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+x = 16.0
+y = 16.0
+
+[node name="HitParticles" type="GpuParticles2D" parent="."]
+emitting = false
+one_shot = true
+amount = 12
+lifetime = 0.3
+explosiveness = 0.8
+speed = 80.0
+scale = 0.3
+color = Color(1.0, 0.3, 0.2, 1.0)
+color_ramp = Gradient({
+"points": [
+{"offset": 0.0, "color": Color(1.0, 0.5, 0.2, 1.0)},
+{"offset": 1.0, "color": Color(0.8, 0.1, 0.0, 0.0)}
+]
+})
+gravity = Vector2(0, 100)
+
+[node name="SpriteFrames" type="SpriteFrames" id="SpriteFrames_1"]
+anims = {
+"idle": SubResource("Animation_idle"),
+"hit": SubResource("Animation_hit")
+}
+
+[sub_resource type="Animation" id="Animation_idle"]
+length = 0.5
+loop = true
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.25],
+"values": ["spike_0", "spike_1"],
+"transitions": [1, 1],
+"update": 1
+}
+}]
+
+[sub_resource type="Animation" id="Animation_hit"]
+length = 0.2
+loop = false
+tracks = [{
+"type": "value",
+"name": "SpriteFrames",
+"path": ParameterPath("AnimatedSprite2D:sprite_frames"),
+"interp": 1,
+"loop_wrap": true,
+"keys": {
+"times": [0.0, 0.1],
+"values": ["spike_hit_0", "spike_hit_1"],
+"transitions": [1, 1],
+"update": 1
+}
+}]

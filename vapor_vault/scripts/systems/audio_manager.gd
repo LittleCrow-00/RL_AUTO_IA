@@ -74,6 +74,11 @@ func play_death() -> void:
 func play_vapor_pickup() -> void:
 	play_sfx(sfx_vapor_pickup, 0.15)
 
+func play_sfx_pitch(stream: AudioStream, pitch_min: float, pitch_max: float) -> void:
+	_sfx_player.stream = stream
+	_sfx_player.pitch_scale = randf_range(pitch_min, pitch_max)
+	_sfx_player.play()
+
 func play_ability_unlock() -> void:
 	play_sfx(sfx_ability_unlock)
 

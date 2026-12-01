@@ -81,6 +81,7 @@ var jump_held: bool = false
 var was_on_floor: bool = false
 var facing_right: bool = true
 var dead: bool = false
+var _magnet_active: bool = false
 
 ## Input references
 var input_manager: InputManager
@@ -474,3 +475,28 @@ func unlock_ability(name: String) -> void:
 
 func _on_animation_finished() -> void:
 	pass
+
+func is_vulnerable() -> bool:
+	return not dead and invuln_timer <= 0.0 and not is_dashing
+
+func take_damage(amount: int, knockback: Vector2) -> void:
+	if not is_vulnerable():
+		return
+	
+	velocity = knockback
+	invuln_timer = 1.0
+	
+	var juice = Juice.instance
+	if juice:
+		juice.hitstop(hitstop_duration)
+		juice.add_shake(screen_shake_intensity * 0.05)
+	
+	var cam = get_viewport().get_camera_2d()
+	if cam and cam.has_method("add_trauma"):
+		cam.add_trauma(screen_shake_intensity * 0.05)
+	
+	animated_sprite.modulate = Color(1.0, 0.3, 0.3, 1.0)
+	var tween = create_tween()
+	tween.tween_property(animated_sprite, "modulate", Color(1, 1, 1, 1), 0.15)
+	
+	audio_manager.play_hit()

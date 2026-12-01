@@ -1,0 +1,74 @@
+[gd_scene load_steps=4 format=3 uid="//uid://touch_controls"]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1_touch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_base.png" id="2_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_pressed.png" id="3_pressed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_jump.png" id="4_jump"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_jump_pressed.png" id="5_jump_pressed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_dash.png" id="6_dash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_dash_pressed.png" id="7_dash_pressed"]
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 8
+script = ExtResource("1_touch")
+visible = false
+
+[node name="TouchControls/LeftBtn" type="TouchScreenButton" parent="."]
+anchors_preset = 1
+offset_left = 20.0
+offset_top = 250.0
+offset_right = 100.0
+offset_bottom = 330.0
+texture_normal = ExtResource("2_base")
+texture_pressed = ExtResource("3_pressed")
+action = "move_left"
+shape = 1
+custom_minimum_size = Vector2(80, 80)
+
+[node name="TouchControls/RightBtn" type="TouchScreenButton" parent="."]
+anchors_preset = 1
+offset_left = 110.0
+offset_top = 250.0
+offset_right = 190.0
+offset_bottom = 330.0
+texture_normal = ExtResource("2_base")
+texture_pressed = ExtResource("3_pressed")
+action = "move_right"
+shape = 1
+custom_minimum_size = Vector2(80, 80)
+
+[node name="TouchControls/JumpBtn" type="TouchScreenButton" parent="."]
+anchors_preset = 2
+offset_left = 530.0
+offset_top = 250.0
+offset_right = 610.0
+offset_bottom = 330.0
+texture_normal = ExtResource("4_jump")
+texture_pressed = ExtResource("5_jump_pressed")
+action = "jump"
+shape = 1
+custom_minimum_size = Vector2(80, 80)
+
+[node name="TouchControls/DashBtn" type="TouchScreenButton" parent="."]
+anchors_preset = 2
+offset_left = 430.0
+offset_top = 250.0
+offset_right = 510.0
+offset_bottom = 330.0
+texture_normal = ExtResource("6_dash")
+texture_pressed = ExtResource("7_dash_pressed")
+action = "dash"
+shape = 1
+custom_minimum_size = Vector2(80, 80)
+
+[node name="TouchControls/PauseBtn" type="TouchScreenButton" parent="."]
+anchors_preset = 6
+offset_left = 580.0
+offset_top = 12.0
+offset_right = 628.0
+offset_bottom = 60.0
+texture_normal = ExtResource("2_base")
+texture_pressed = ExtResource("3_pressed")
+action = "pause"
+shape = 1
+custom_minimum_size = Vector2(48, 48)
